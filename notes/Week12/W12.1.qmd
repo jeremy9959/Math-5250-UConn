@@ -254,3 +254,50 @@ on $V$ implies $v'=0$.
 and even if $B(v,v)$ isn't zero it need not be a square.
 
 **Corollary:** Given a symmetric matrix $M$, there is an invertible matrix $C$ so that $C^{\top}MC$ is diagonal. 
+
+### Alternating Forms
+
+Now we consider equivalences of alternating forms.  Since we're over $\R$ or $\C$, such forms
+are the same as skew-symmetric forms.
+
+**Proposition:** If $V$ is a finite dimensional vector space with a non-degenerate alternating form $B$, then $\dim{V}$ is even.
+
+**Proof:** Choose a matrix $M$ representing $B$ relative to a choice of basis.  Let $n=\dim{V}$. Now 
+$M^{\top}=-M$
+so $\det{M}=(-1)^{n}\det{M}$.  If $B$ is nondegenerate, $\det{M}$ is nonzero so $n$ must be even.  
+
+**Proposition:** With $V$ and $B$ as above, given a nonzero $v\in V$, we can find $w\in W$ so that:
+- $B(v,w)=1$
+- $V = U+U^{\top}$ where $U$ is the span of $v$ and $w$. 
+- $B$ is nondegenerate on $U$ and $U^{\top}$. 
+Therefore $V$ is the orthogonal direct sum of $U$ and $U^{\perp}$. 
+
+**Proof:** Since $B$ is nondegenerate,
+the linear form $w\mapsto B(v,w)$ is nonzero.  Therefore there is a $w\in V$
+with $B(v,w)=1$.  The matrix of $B$ on the span $U$ of $v$ and $w$ is 
+$$
+\begin{pmatrix} 0 & 1 \\ -1 & 0 \end{pmatrix} 
+$$
+which is invertible, so $B$ is nondegenerate on $U$.  Then $B$ is also nondegenerate on $U^{\perp}$ and 
+$V=U\oplus U^{\perp}$. 
+
+Extending the ideas in this proposition by induction, we obtain the following "canonical form" for alternating bilinear forms. 
+
+**Proposition:** Let $V$ be as above, 
+with dimension $n=2m\ge 2$.  Then
+$V$ has a *symplectic basis*: that is, 
+there are vectors $e_{1},\ldots, e_{m}$ and
+$f_{1},\ldots, f_{m}$ such that $B(e_{i},f_{i})=1$ and the planes $U_{i}$ spanned by $e_{i}$ and $f_{i}$ are orthogonal. The matrix of $B$ in this form has $m$ blocks 
+$$
+\begin{pmatrix} 0 & 1 \\ -1 & 0 \end{pmatrix} 
+$$
+on the diagonal.
+In particular all alternating forms of a given (even) dimension are equivalent. 
+
+In the event that $B$ is alternating and degenerate, let $N=V^{\top}$ be
+the subspace of vectors $n\in V$ such that $B(n,v)=0$ for all $v\in V$.  Choose a basis $h_1,\ldots, h_k$ for $N$ and extend it by $h_{k+1},\ldots, h_{n}$ to a basis for $V$.  The form $B$ is nondegenerate on the span $W$ of $h_{k+1},\ldots, h_{n}$ so we can find a symplectic basis of pairs $e_{i}, f_{i}$ for $i=1,\ldots, (n-k)/2$ for $W$.  Combined with $h_{1},\ldots, h_{k}$ this gives a basis for $V$ so that the matrix of $B$ in this basis has $(n-k)/2$ blocks 
+$$
+\begin{pmatrix} 0 & 1 \\ -1 & 0 \end{pmatrix} 
+$$
+on the diagonal 
+followed by $k$ zeros.  
