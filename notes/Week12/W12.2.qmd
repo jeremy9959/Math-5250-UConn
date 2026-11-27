@@ -2,6 +2,51 @@
 title: "Quadratic Forms"
 ---
 
-## Placeholder
+A quadratic form on a vector space $V$ over a field $F$ (of characteristic different from $2$) is a function 
+$Q:V\to F$ satisfying the following conditions:
 
-Notes on quadratic forms, their relation to symmetric bilinear forms, equivalence of bilinear forms, and diagonalization.
+- $Q(ax)=a^2Q(x)$
+- $B(x,y) = \frac{1}{2}(Q(x+y)-Q(x)-Q(y))$ is a (symmetric) bilinear form on $V$.
+
+For example, the functions
+$$
+Q((a,b)))=a^2+b^2
+$$
+and 
+$$
+Q((a,b))=a^2-b^2
+$$
+are quadratic forms on $F^{2}$.
+The homogeneity is clear. For the bilinearity, in the first case we have
+$$\begin{align}
+Q((a_1,b_1)+(a_2,b_2))-Q((a_1,b_1))-Q((a_2,b_2))&=(a_1+a_2)^2+(b_1+b_2)^2-a_1^2-b_1^2-a_2^2-b_1^2 \\
+&= 2(a_1a_2+b_1b_2)
+\end{align}
+$$
+so the bilinear form is the dot product.
+In the second case the same type of calculation gives the bilinear form 
+$$
+a_1a_2-b_1b_2
+$$
+corresponding to the matrix
+$$
+\begin{pmatrix} 1 & 0 \\ 0 & -1
+\end{pmatrix}
+$$
+
+The definition of a quadratic form makes sense in any characteristic, and for vector spaces of any dimension.
+But we will restrict ourselves, as usual, to finite dimensional vector spaces over $\R$ or $\C$. 
+
+Now suppose that we choose a basis $\{e_1,\ldots, e_{n}\}$ for a finite-dimensional $V$ and let $Q$ be a quadratic form on $V$.  Then, using the properties of quadratic forms and induction, we can compute that
+$$\begin{aligned}
+Q(\sum_{i=1}^{n} x_{i}e_{i}) &= \sum_{i=1}^{n} Q(x_{i}e_{i}) + \sum_{i\not=j} B(x_{i}e_{i},x_{j}e_{j}) \\
+&= \sum_{i=1}^{n} x_{i}^2Q(e_{i}) + 2\sum_{i<j} x_{i}x_{j}B(e_{i},e_{j})
+\end{aligned}
+$$
+where $B$ is the bilinear form associated to $Q$.
+If we let $a_{i}=Q(e_{i})$ and $a_{ij}=B(e_{i},e_{j})$ then we see that
+$$
+Q(\sum x_{i}e_{i})=\sum_{i=1}^{n} a_{i}x_{i}^2 + 2\sum_{i<j} a_{ij}x_{i}x_{j}
+$$
+is a homogeneous quadratic polynomial in the coordinates $x_{i}$. 
+

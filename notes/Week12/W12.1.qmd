@@ -299,5 +299,4 @@ the subspace of vectors $n\in V$ such that $B(n,v)=0$ for all $v\in V$.  Choose 
 $$
 \begin{pmatrix} 0 & 1 \\ -1 & 0 \end{pmatrix} 
 $$
-on the diagonal 
-followed by $k$ zeros.  
+on the diagonal followed by $k$ zeros.  
