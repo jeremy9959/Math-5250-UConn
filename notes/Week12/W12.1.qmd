@@ -180,14 +180,14 @@ $$
 A bilinear form $B$ on a finite-dimensional vector space $V$ is called *nondegenerate* if any of the following conditions are satisfied:
 
 1. There is a basis $E=\{e_1,\ldots, e_{n}\}$ so that the matrix $M=(B(e_{i},e_{j}))_{1\le i,j\le n}$ is invertible. 
-2. If $B(v,v')=0$ for all $v'\in V$ implies $v=0$.
+2. $B(v,v')=0$ for all $v'\in V$ implies $v=0$.
 3.  The map $L_{B}:V\to \Hom(V,F)$ given by $L_{B}(v)(w)=B(v,w)$
 is surjective.
-4.  The map $L_{B}:V\to \Hom(V,F)$ given by $R_{B}(v)(w)=B(w,v)$
+4.  The map $L_{B}:V\to \Hom(V,F)$ given by $L_{B}(v)(w)=B(v,w)$
 is bijective.
 
-Following Conrad Theorem 3.1, points 2,3, and 4 say that $L_{B}$ is respectively injective, surjective, and bijective.  Since $V$ and $\Hom(V,F)$ are vector spaces of the same dimension these are equivalent.   On the other hand, the matrix $M$ is the matrix
-of the map $R_{B}$ in the basis $E$ on $V$ and $\hat{E}=\{\hat{e}_{1},\ldots, \hat{e_{n}}\}$ on $\Hom(V,F)$.  To see this,
+Following Conrad's Theorem 3.1, points 2, 3, and 4 say that $L_{B}$ is respectively injective, surjective, and bijective.  Since $V$ and $\Hom(V,F)$ are vector spaces of the same finite dimension, these are all equivalent.  Further, the matrix $M$ is the matrix
+of the map $R_{B}$ in the basis $E$ on $V$ and its dual basis $\hat{E}=\{\hat{e}_{1},\ldots, \hat{e}_{n}\}$ on $\Hom(V,F)$.  To see this,
 we need to compute $R_{B}(e_{i})$ in terms of the $\hat{e}_{j}$.
 Since
 $$
@@ -195,12 +195,11 @@ R_{B}(e_{i})(e_{j})=B(e_{j},e_{i})=M_{ji}
 $$
 we have
 $$
-R_{B}(e_{i}) = \sum M_{ji}\hat{e_{j}}
+R_{B}(e_{i}) = \sum_{j=1}^{n} M_{ji}\hat{e}_{j}
 $$
 which shows that the columns of $M$ express $R_{B}(e_{i})$ in terms
-of $\hat{e_{j}}$ as desired. 
-Thus the first condition is equivalent to $R_{B}$ being bijective.
-Since $L_{B}$ is the dual of $R_{B}$, the invertibility of $R_{B}$ is equivalent to that of $L_{B}$.  (Their matrices are transposes so they have the same rank).
+of $\hat{e}_{j}$ as desired. Thus condition 1 says exactly that $R_{B}$ is invertible.
+Since $L_{B}$ is the dual of $R_{B}$, their matrices are transposes of each other and hence have the same rank.  As a result, the invertibility of $R_{B}$ is equivalent to that of $L_{B}$ and so points 1 and 4 are equivalent.  
 
 If $B$ is not nondegenerate, it is degenerate.  
 
@@ -211,7 +210,7 @@ If $B$ is not nondegenerate, it is degenerate.
 3.  The bilinear form $B((a,b),(c,d))=ad-bc$ is nondegenerate.
 4. Inner products over $\R$ are nondegenerate bilinear forms.  Over $\C$, they are not bilinear because of the Hermitian condition.
 5.  The space $\R^{2,1}$ is non degenerate, but the $(2,1)$-bilinear form restricted to the plane spanned by $v_1=(1,0,1)$
-and $v_2=(0,1,0)$ is degenerate.  Indeed $B(v_1,v_1)=1^2-1^2=0$
+and $v_2=(0,1,0)$ is degenerate.  Indeed, $B(v_1,v_1)=1^2-1^2=0$
 and $B(v_1,v_2)=0$ so $v_1 \perp v_1$ and $v_1 \perp v_2$.   So *the restriction of a nondegenerate form to a subspace need not be nondegenerate.
 
 ### Orthogonal Bases (Symmetric Forms)
@@ -219,7 +218,7 @@ and $B(v_1,v_2)=0$ so $v_1 \perp v_1$ and $v_1 \perp v_2$.   So *the restriction
 Our goal now is to classify symmetric and alternating forms (as usual, over $\R$ or $\C$).  Let's consider the symmetric case first. So fix $V$ with a symmetric bilinear form $B$. 
 
 As with inner products, we say a basis $E=\{e_1,\ldots, e_{n}\}$
-is *orthogonal* if $B(e_{i},e_{j})=0$ whenever $i\not=j$.  (In the one dimensional case, any basis is orthogonal by definition). 
+is *orthogonal* if $B(e_{i},e_{j})=0$ whenever $i\not=j$.  (In the one-dimensional case, any basis is orthogonal by definition.) 
 
 **Lemma:** If $B$ is not identically zero, then there is a vector $v$ with $B(v,v)\not=0$.  
 
@@ -227,31 +226,31 @@ is *orthogonal* if $B(e_{i},e_{j})=0$ whenever $i\not=j$.  (In the one dimension
 $$
 B(v+w,v+w)=B(v,v)+2B(v,w)+B(w,w)
 $$
-so if $B(v,v)=0$ for all $v$ then $B(v,w)=0$ for all pairs $v,w\in V$.
+so if $B(v,v)=0$ for all $v$, then $B(v,w)=0$ for all pairs $v,w\in V$.
 
 **Lemma:** If $v\in V$ has $B(v,v)\not=0$, then 
 $$
 V = Fv\oplus v^{\perp}
 $$
-is an orthogonal decomposition of $V$.  The restriction of $B$ to $v^{\perp}$ is nondegenerate.
+is an orthogonal decomposition of $V$.  If $B$ is nondegenerate, then the restriction of $B$ to $v^{\perp}$ is nondegenerate.
 
 **Proof:** Given $v'\in V$, notice that
 $$
-v' = \frac{B(v',v)}{B(v,v)}v + (v'-\frac{B(v',v)}{B(v,v)}v)
+v' = \frac{B(v',v)}{B(v,v)}v + (v'-\frac{B(v',v)}{B(v,v)}v).
 $$
-The second term in the sum is orthogonal to $v$ so this shows
+The second term in the sum is orthogonal to $v$, so this shows
 that $Fv+v^{\perp}=V$.  Since $B(v,v)\not=0$, the intersection 
-of $Fv$ with $v^{\perp}$ is zero. so the sum is direct.
+of $Fv$ with $v^{\perp}$ is zero, so the sum is direct.
 
 To check the nondegeneracy, suppose $v'\in v^{\perp}$ satisfies
 $B(v',w)=0$ for all $w\in v^{\perp}$.  Then $B(v', av+w)=0$
-for all $w\in v^{\perp}$ and $a\in F$.  Since the collection of  $av+w$ span $V$, The nondegeneracy of $B$
+for all $w\in v^{\perp}$ and $a\in F$.  Since the vectors $av+w$ span $V$, the nondegeneracy of $B$
 on $V$ implies $v'=0$.  
 
 **Theorem:** $V$ has an orthogonal basis for $B$.
 
-**Proof:** Use the above argument inductively.  Note that this is essentially the Gram--Schmidt process.  We can't get an *orthonormal* basis because $B(v,v)$ could be zero without $v=0$;
-and even if $B(v,v)$ isn't zero it need not be a square.
+**Proof:**  Use the above argument inductively, with the caveat that if $B$ is identically zero then any basis is orthogonal.    Note that this is essentially the Gram--Schmidt process.  We can't get an *orthonormal* basis because $B(v,v)$ could be zero without $v=0$;
+and even if $B(v,v)$ isn't zero it need not be a square over a non-algebraically closed field like $\R$.
 
 **Corollary:** Given a symmetric matrix $M$, there is an invertible matrix $C$ so that $C^{\top}MC$ is diagonal. 
 
@@ -260,26 +259,26 @@ and even if $B(v,v)$ isn't zero it need not be a square.
 Now we consider equivalences of alternating forms.  Since we're over $\R$ or $\C$, such forms
 are the same as skew-symmetric forms.
 
-**Proposition:** If $V$ is a finite dimensional vector space with a non-degenerate alternating form $B$, then $\dim{V}$ is even.
+**Proposition:** If $V$ is a finite-dimensional vector space with a nondegenerate alternating form $B$, then $\dim{V}$ is even.
 
 **Proof:** Choose a matrix $M$ representing $B$ relative to a choice of basis.  Let $n=\dim{V}$. Now 
 $M^{\top}=-M$
 so $\det{M}=(-1)^{n}\det{M}$.  If $B$ is nondegenerate, $\det{M}$ is nonzero so $n$ must be even.  
 
-**Proposition:** With $V$ and $B$ as above, given a nonzero $v\in V$, we can find $w\in W$ so that:
+**Proposition:** With $V$ and $B$ as above, given a nonzero $v\in V$, we can find $w\in V$ so that:
+
 - $B(v,w)=1$
-- $V = U+U^{\top}$ where $U$ is the span of $v$ and $w$. 
-- $B$ is nondegenerate on $U$ and $U^{\top}$. 
-Therefore $V$ is the orthogonal direct sum of $U$ and $U^{\perp}$. 
+- $V = U\oplus U^{\perp}$ where $U$ is the span of $v$ and $w$. 
+- $B$ is nondegenerate on $U$ and $U^{\perp}$. 
 
 **Proof:** Since $B$ is nondegenerate,
-the linear form $w\mapsto B(v,w)$ is nonzero.  Therefore there is a $w\in V$
-with $B(v,w)=1$.  The matrix of $B$ on the span $U$ of $v$ and $w$ is 
+the linear form $x\mapsto B(v,x)$ is nonzero.  Therefore there is a $w\in V$
+with $B(v,w)=1$. This means $w$ is independent of $v$, so the span $U$ of $v$ and $w$ is two-dimensional and the matrix of $B$ on $U$ is 
 $$
-\begin{pmatrix} 0 & 1 \\ -1 & 0 \end{pmatrix} 
+\begin{pmatrix} 0 & 1 \\ -1 & 0 \end{pmatrix}.
 $$
-which is invertible, so $B$ is nondegenerate on $U$.  Then $B$ is also nondegenerate on $U^{\perp}$ and 
-$V=U\oplus U^{\perp}$. 
+This is invertible, so $B$ is nondegenerate on $U$. If $u\in U\cap U^{\perp}$, then $B(u,u')=0$ for all $u'\in U$. Since $B$ is nondegenerate on $U$, this means $u=0$; thus $U\cap U^{\perp}=0$.  The space $U^{\perp}$ is the kernel of the map $V\to \Hom(U,F)$ defined by $v\mapsto (u\mapsto B(u,v))$.  Since the latter space has dimension $2$, $U^{\perp}$ has dimension at least $n-2$.  
+Therefore $V=U\oplus U^{\perp}$. Finally, if $x\in U^{\perp}$ is orthogonal to all of $U^{\perp}$, then since it is also orthogonal to $U$, it is orthogonal to all of $V$ and is thus zero since $B$ is nondegenerate.
 
 Extending the ideas in this proposition by induction, we obtain the following "canonical form" for alternating bilinear forms. 
 
@@ -287,15 +286,15 @@ Extending the ideas in this proposition by induction, we obtain the following "c
 with dimension $n=2m\ge 2$.  Then
 $V$ has a *symplectic basis*: that is, 
 there are vectors $e_{1},\ldots, e_{m}$ and
-$f_{1},\ldots, f_{m}$ such that $B(e_{i},f_{i})=1$ and the planes $U_{i}$ spanned by $e_{i}$ and $f_{i}$ are orthogonal. The matrix of $B$ in this form has $m$ blocks 
+$f_{1},\ldots, f_{m}$ that together form a basis for $V$ such that $B(e_{i},f_{i})=1$ and the planes $U_{i}$ spanned by $e_{i}$ and $f_{i}$ are orthogonal. The matrix of $B$ in this form has $m$ blocks 
 $$
 \begin{pmatrix} 0 & 1 \\ -1 & 0 \end{pmatrix} 
 $$
 on the diagonal.
-In particular all alternating forms of a given (even) dimension are equivalent. 
+In particular, all nondegenerate alternating forms of a given (even) dimension are equivalent. 
 
-In the event that $B$ is alternating and degenerate, let $N=V^{\top}$ be
-the subspace of vectors $n\in V$ such that $B(n,v)=0$ for all $v\in V$.  Choose a basis $h_1,\ldots, h_k$ for $N$ and extend it by $h_{k+1},\ldots, h_{n}$ to a basis for $V$.  The form $B$ is nondegenerate on the span $W$ of $h_{k+1},\ldots, h_{n}$ so we can find a symplectic basis of pairs $e_{i}, f_{i}$ for $i=1,\ldots, (n-k)/2$ for $W$.  Combined with $h_{1},\ldots, h_{k}$ this gives a basis for $V$ so that the matrix of $B$ in this basis has $(n-k)/2$ blocks 
+In the event that $B$ is alternating and degenerate, let $N=V^{\perp}$ be
+the subspace of vectors $x\in V$ such that $B(x,v)=0$ for all $v\in V$.  Choose a basis $h_1,\ldots, h_k$ for $N$ and extend it by $h_{k+1},\ldots, h_{n}$ to a basis for $V$.  The form $B$ is nondegenerate on the span $W$ of $h_{k+1},\ldots, h_{n}$, so we can find a symplectic basis of pairs $e_{i}, f_{i}$ for $i=1,\ldots, (n-k)/2$ for $W$.  Combined with $h_{1},\ldots, h_{k}$, this gives a basis for $V$ so that the matrix of $B$ in this basis has $(n-k)/2$ blocks 
 $$
 \begin{pmatrix} 0 & 1 \\ -1 & 0 \end{pmatrix} 
 $$
