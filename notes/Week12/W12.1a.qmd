@@ -1,0 +1,183 @@
+---
+title: Nondegenerate, Symmetric, and Alternating Forms
+subtitle: Math 5250 --- Week 12 (continued)
+format: beamer
+header-includes: |
+  \newcommand{\R}{\mathbf{R}}
+  \newcommand{\C}{\mathbf{C}}
+  \newcommand{\Q}{\mathbf{Q}}
+  \newcommand{\Hom}{\mathrm{Hom}}
+---
+
+# Nondegenerate Forms
+
+## Nondegenerate Forms
+
+A bilinear form $B$ on a finite-dimensional vector space $V$ is **nondegenerate** if any of the following equivalent conditions holds:
+
+1. There is a basis $E=\{e_1,\ldots,e_n\}$ so that the matrix $M=(B(e_i,e_j))_{1\le i,j\le n}$ is invertible.
+2. $B(v,v')=0$ for all $v'\in V$ implies $v=0$.
+3. The map $L_B:V\to\Hom(V,F)$ given by $L_B(v)(w)=B(v,w)$ is surjective.
+4. The map $L_B:V\to\Hom(V,F)$ given by $L_B(v)(w)=B(v,w)$ is bijective.
+
+If $B$ is not nondegenerate, it is **degenerate**.
+
+## Why the Conditions Are Equivalent
+
+Following Conrad, Theorem 3.1:
+
+- Points 2, 3, and 4 say that $L_B$ is respectively injective, surjective, and bijective.
+- Since $V$ and $\Hom(V,F)$ have the same finite dimension, these are all equivalent.
+
+It remains to connect condition 1 to the others. The key fact:
+
+> $M$ is the matrix of $R_B$ in the basis $E$ on $V$ and its dual basis $\hat{E}=\{\hat{e}_1,\ldots,\hat{e}_n\}$ on $\Hom(V,F)$.
+
+## $M$ Is the Matrix of $R_B$
+
+We compute $R_B(e_i)$ in terms of the $\hat{e}_j$. Since
+$$
+R_B(e_i)(e_j)=B(e_j,e_i)=M_{ji},
+$$
+we have
+$$
+R_B(e_i)=\sum_{j=1}^{n}M_{ji}\hat{e}_j.
+$$
+
+- The columns of $M$ express $R_B(e_i)$ in terms of the $\hat{e}_j$, so condition 1 says exactly that $R_B$ is invertible.
+- $L_B$ is the dual of $R_B$, so their matrices are transposes of each other and have the same rank.
+- So $R_B$ is invertible iff $L_B$ is: conditions 1 and 4 are equivalent.
+
+## Examples
+
+1. The dot product is nondegenerate.
+2. The bilinear form defining $\R^{p,q}$ is nondegenerate.
+3. The bilinear form $B((a,b),(c,d))=ad-bc$ is nondegenerate.
+4. Inner products over $\R$ are nondegenerate bilinear forms. Over $\C$, they are not bilinear because of the Hermitian condition.
+
+## Restrictions Can Be Degenerate
+
+$\R^{2,1}$ is nondegenerate, but the restriction of its form to the plane spanned by
+$$
+v_1=(1,0,1),\qquad v_2=(0,1,0)
+$$
+is degenerate:
+$$
+B(v_1,v_1)=1^2-1^2=0,\qquad B(v_1,v_2)=0,
+$$
+so $v_1\perp v_1$ and $v_1\perp v_2$.
+
+**The restriction of a nondegenerate form to a subspace need not be nondegenerate.**
+
+# Orthogonal Bases (Symmetric Forms)
+
+## Orthogonal Bases
+
+**Goal:** classify symmetric and alternating forms over $\R$ or $\C$. First, the symmetric case: fix $V$ with a symmetric bilinear form $B$.
+
+As with inner products, a basis $E=\{e_1,\ldots,e_n\}$ is **orthogonal** if $B(e_i,e_j)=0$ whenever $i\neq j$.
+
+**Lemma.** If $B$ is not identically zero, then there is a vector $v$ with $B(v,v)\neq 0$.
+
+**Proof.** By the polarization identity
+$$
+B(v+w,v+w)=B(v,v)+2B(v,w)+B(w,w),
+$$
+if $B(v,v)=0$ for all $v$, then $B(v,w)=0$ for all $v,w\in V$.
+
+## Splitting Off a Vector
+
+**Lemma.** If $v\in V$ has $B(v,v)\neq 0$, then
+$$
+V=Fv\oplus v^{\perp}
+$$
+is an orthogonal decomposition of $V$. If $B$ is nondegenerate, then the restriction of $B$ to $v^{\perp}$ is nondegenerate.
+
+**Proof.** Given $v'\in V$,
+$$
+v'=\frac{B(v',v)}{B(v,v)}v+\left(v'-\frac{B(v',v)}{B(v,v)}v\right).
+$$
+The second term is orthogonal to $v$, so $Fv+v^{\perp}=V$. Since $B(v,v)\neq 0$, $Fv\cap v^{\perp}=0$, so the sum is direct.
+
+## Splitting Off a Vector, continued
+
+**Nondegeneracy.** Suppose $v'\in v^{\perp}$ satisfies $B(v',w)=0$ for all $w\in v^{\perp}$.
+
+- Then $B(v',av+w)=0$ for all $w\in v^{\perp}$ and $a\in F$.
+- The vectors $av+w$ span $V$.
+- So nondegeneracy of $B$ on $V$ implies $v'=0$.
+
+## Orthogonal Bases Exist
+
+**Theorem.** $V$ has an orthogonal basis for $B$.
+
+**Proof.** Use the splitting lemma inductively; if $B$ is identically zero, any basis is orthogonal.
+
+- This is essentially the Gram--Schmidt process.
+- We can't get an *orthonormal* basis: $B(v,v)$ can be zero without $v=0$, and even if $B(v,v)\neq 0$ it need not be a square over a field like $\R$.
+
+**Corollary.** Given a symmetric matrix $M$, there is an invertible matrix $C$ so that $C^{\top}MC$ is diagonal.
+
+# Alternating Forms
+
+## Alternating Forms Have Even Dimension
+
+Over $\R$ or $\C$, alternating forms are the same as skew-symmetric forms.
+
+**Proposition.** If $V$ is finite-dimensional with a nondegenerate alternating form $B$, then $\dim V$ is even.
+
+**Proof.** Let $M$ represent $B$ in some basis and let $n=\dim V$. Then $M^{\top}=-M$, so
+$$
+\det M=\det M^{\top}=(-1)^n\det M.
+$$
+Since $B$ is nondegenerate, $\det M\neq 0$, so $n$ is even.
+
+## Splitting Off a Plane
+
+**Proposition.** With $V$ and $B$ as above, given a nonzero $v\in V$, we can find $w\in V$ so that:
+
+- $B(v,w)=1$;
+- $V=U\oplus U^{\perp}$, where $U$ is the span of $v$ and $w$;
+- $B$ is nondegenerate on $U$ and $U^{\perp}$.
+
+## Proof: Finding $w$
+
+- Since $B$ is nondegenerate, the linear form $x\mapsto B(v,x)$ is nonzero, so there is $w\in V$ with $B(v,w)=1$.
+- Then $w$ is independent of $v$, so $U=\mathrm{span}(v,w)$ is two-dimensional, and the matrix of $B$ on $U$ is
+$$
+\begin{pmatrix}0&1\\-1&0\end{pmatrix}.
+$$
+- This is invertible, so $B$ is nondegenerate on $U$.
+
+## Proof: $V=U\oplus U^{\perp}$
+
+- If $u\in U\cap U^{\perp}$, then $B(u,u')=0$ for all $u'\in U$. Since $B$ is nondegenerate on $U$, $u=0$.
+- $U^{\perp}$ is the kernel of the map $V\to\Hom(U,F)$, $v\mapsto(u\mapsto B(u,v))$. Since $\dim\Hom(U,F)=2$, $\dim U^{\perp}\ge n-2$.
+- Therefore $V=U\oplus U^{\perp}$.
+- If $x\in U^{\perp}$ is orthogonal to all of $U^{\perp}$, then since it is also orthogonal to $U$, it is orthogonal to all of $V$, so $x=0$.
+
+## Symplectic Bases
+
+Extending this proposition by induction gives a canonical form.
+
+**Proposition.** Let $V$ be as above, with $\dim V=n=2m\ge 2$. Then $V$ has a **symplectic basis**: vectors $e_1,\ldots,e_m$ and $f_1,\ldots,f_m$ that together form a basis for $V$, with $B(e_i,f_i)=1$ and the planes $U_i=\mathrm{span}(e_i,f_i)$ mutually orthogonal.
+
+In the basis $e_1,f_1,\ldots,e_m,f_m$, the matrix of $B$ has $m$ blocks
+$$
+\begin{pmatrix}0&1\\-1&0\end{pmatrix}
+$$
+on the diagonal.
+
+In particular, all nondegenerate alternating forms of a given (even) dimension are equivalent.
+
+## Degenerate Alternating Forms
+
+Suppose $B$ is alternating and degenerate. Let
+$$
+N=V^{\perp}=\{x\in V: B(x,v)=0\ \text{for all}\ v\in V\}.
+$$
+
+- Choose a basis $h_1,\ldots,h_k$ for $N$ and extend it by $h_{k+1},\ldots,h_n$ to a basis for $V$.
+- $B$ is nondegenerate on the span $W$ of $h_{k+1},\ldots,h_n$, so $W$ has a symplectic basis $e_i,f_i$, $i=1,\ldots,(n-k)/2$.
+- In the basis $e_1,f_1,\ldots,h_1,\ldots,h_k$, the matrix of $B$ has $(n-k)/2$ blocks
+$\begin{pmatrix}0&1\\-1&0\end{pmatrix}$ on the diagonal followed by $k$ zeros.

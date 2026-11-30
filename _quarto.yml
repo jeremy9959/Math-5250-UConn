@@ -6,6 +6,7 @@ project:
     - "!notes/Week7-8/QR-algorithm-animation.ipynb"
     - "!claude/"
     - "!NOTES.md"
+    - "!notes/Week12/W12.1a.qmd"
 
 website:
   title: "Math 5250: Graduate Linear Algebra"
