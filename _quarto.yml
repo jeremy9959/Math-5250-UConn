@@ -86,10 +86,8 @@ website:
         contents:
           - text: "Bilinear forms and matrix representations"
             href: notes/Week12/W12.1.qmd
-          - text: "Quadratic forms and diagonalization"
+          - text: "Quadratic forms"
             href: notes/Week12/W12.2.qmd
-          - text: "Signature and definiteness"
-            href: notes/Week12/W12.3.qmd
       - section: "Weeks 13–14 — Multilinear Algebra"
         contents:
           - text: "Tensor products of vector spaces"
