@@ -123,7 +123,7 @@ ul.task-list li input[type="checkbox"] {
       <button type="button" class="quarto-btn-toggle btn" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar,#quarto-sidebar-glass" aria-controls="quarto-sidebar" aria-expanded="false" aria-label="Toggle sidebar navigation" onclick="if (window.quartoToggleHeadroom) { window.quartoToggleHeadroom(); }">
         <i class="bi bi-layout-text-sidebar-reverse"></i>
       </button>
-      <nav class="quarto-page-breadcrumbs" aria-label="breadcrumb"><ol class="breadcrumb"><li class="breadcrumb-item"><a href="../../notes/Week12/W12.1.html">Week 12 — Bilinear Forms</a></li><li class="breadcrumb-item"><a href="../../notes/Week12/W12.2.html">Quadratic forms and diagonalization</a></li></ol></nav>
+      <nav class="quarto-page-breadcrumbs" aria-label="breadcrumb"><ol class="breadcrumb"><li class="breadcrumb-item"><a href="../../notes/Week12/W12.1.html">Week 12 — Bilinear Forms</a></li><li class="breadcrumb-item"><a href="../../notes/Week12/W12.2.html">Quadratic forms</a></li></ol></nav>
       <a class="flex-grow-1" role="button" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar,#quarto-sidebar-glass" aria-controls="quarto-sidebar" aria-expanded="false" aria-label="Toggle sidebar navigation" onclick="if (window.quartoToggleHeadroom) { window.quartoToggleHeadroom(); }">      
       </a>
       <button type="button" class="btn quarto-search-button" aria-label="" onclick="window.quartoOpenSearch();">
@@ -381,13 +381,7 @@ ul.task-list li input[type="checkbox"] {
           <li class="sidebar-item">
   <div class="sidebar-item-container"> 
   <a href="../../notes/Week12/W12.2.html" class="sidebar-item-text sidebar-link active">
- <span class="menu-text">Quadratic forms and diagonalization</span></a>
-  </div>
-</li>
-          <li class="sidebar-item">
-  <div class="sidebar-item-container"> 
-  <a href="../../notes/Week12/W12.3.html" class="sidebar-item-text sidebar-link">
- <span class="menu-text">Signature and definiteness</span></a>
+ <span class="menu-text">Quadratic forms</span></a>
   </div>
 </li>
       </ul>
@@ -504,7 +498,15 @@ ul.task-list li input[type="checkbox"] {
 <div id="quarto-sidebar-glass" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar,#quarto-sidebar-glass"></div>
 <!-- margin-sidebar -->
     <div id="quarto-margin-sidebar" class="sidebar margin-sidebar">
-        
+        <nav id="TOC" role="doc-toc" class="toc-active">
+    <h2 id="toc-title">On this page</h2>
+   
+  <ul>
+  <li><a href="#definitions" id="toc-definitions" class="nav-link active" data-scroll-target="#definitions">Definitions</a></li>
+  <li><a href="#quadratic-forms-and-polynomials" id="toc-quadratic-forms-and-polynomials" class="nav-link" data-scroll-target="#quadratic-forms-and-polynomials">Quadratic Forms and Polynomials</a></li>
+  <li><a href="#equivalence" id="toc-equivalence" class="nav-link" data-scroll-target="#equivalence">Equivalence</a></li>
+  </ul>
+</nav>
     </div>
 <!-- main -->
 <main class="content" id="quarto-document-content">
@@ -526,80 +528,100 @@ ul.task-list li input[type="checkbox"] {
 
 </header>
 
+<p>The language of quadratic forms gives an alternative perspective on bilinear forms, at least over fields with characteristic not <span class="math inline">2</span>.</p>
+<section id="definitions" class="level3">
+<h3 class="anchored" data-anchor-id="definitions">Definitions</h3>
 <p>A quadratic form on a vector space <span class="math inline">V</span> over a field <span class="math inline">F</span> (of characteristic different from <span class="math inline">2</span>) is a function <span class="math inline">Q:V\to F</span> satisfying the following conditions:</p>
 <ul>
-<li><span class="math inline">Q(ax)=a^2Q(x)</span></li>
+<li><span class="math inline">Q(ax)=a^2Q(x)</span> for all <span class="math inline">a\in F</span> and <span class="math inline">x\in V</span>.</li>
 <li><span class="math inline">B(x,y) = \frac{1}{2}(Q(x+y)-Q(x)-Q(y))</span> is a (symmetric) bilinear form on <span class="math inline">V</span>.</li>
 </ul>
+<p>Note that, with this definition, <span class="math inline">B(x,x)=Q(x)</span>.</p>
 <p>For example, the functions <span class="math display">
-Q((a,b)))=a^2+b^2
+Q((a,b))=a^2+b^2
 </span> and <span class="math display">
 Q((a,b))=a^2-b^2
-</span> are quadratic forms on <span class="math inline">F^{2}</span>. The homogeneity is clear. For the bilinearity, in the first case we have <span class="math display">\begin{align}
-Q((a_1,b_1)+(a_2,b_2))-Q((a_1,b_1))-Q((a_2,b_2))&amp;=(a_1+a_2)^2+(b_1+b_2)^2-a_1^2-b_1^2-a_2^2-b_1^2 \\
+</span> are quadratic forms on <span class="math inline">F^{2}</span>. The homogeneity is clear. For the bilinearity, in the first case we have <span class="math display">\begin{aligned}
+Q((a_1,b_1)+(a_2,b_2))-Q((a_1,b_1))-Q((a_2,b_2))&amp;=(a_1+a_2)^2+(b_1+b_2)^2-a_1^2-b_1^2-a_2^2-b_2^2 \\
 &amp;= 2(a_1a_2+b_1b_2)
-\end{align}
-</span> so the bilinear form is the dot product. In the second case the same type of calculation gives the bilinear form <span class="math display">
+\end{aligned}
+</span> so the bilinear form is the dot product. In the second case, the same type of calculation gives the bilinear form <span class="math display">
 a_1a_2-b_1b_2
 </span> corresponding to the matrix <span class="math display">
 \begin{pmatrix} 1 &amp; 0 \\ 0 &amp; -1
-\end{pmatrix}
+\end{pmatrix}.
 </span></p>
-<p>The definition of a quadratic form makes sense in any characteristic, and for vector spaces of any dimension. But we will restrict ourselves, as usual, to finite dimensional vector spaces over <span class="math inline">\R</span> or <span class="math inline">\C</span>.</p>
-<p>Now suppose that we choose a basis <span class="math inline">\{e_1,\ldots, e_{n}\}</span> for a finite-dimensional <span class="math inline">V</span> and let <span class="math inline">Q</span> be a quadratic form on <span class="math inline">V</span>. Then, using the properties of quadratic forms and induction, we can compute that <span class="math display">\begin{aligned}
+<p>The definition of a quadratic form makes sense in any characteristic different from <span class="math inline">2</span>, and for vector spaces of any dimension. But we will restrict ourselves, as usual, to finite-dimensional vector spaces over <span class="math inline">\mathbf{R}</span> or <span class="math inline">\mathbf{C}</span>.</p>
+</section>
+<section id="quadratic-forms-and-polynomials" class="level3">
+<h3 class="anchored" data-anchor-id="quadratic-forms-and-polynomials">Quadratic Forms and Polynomials</h3>
+<p>Now suppose that we choose a basis <span class="math inline">\{e_1,\ldots, e_{n}\}</span> for a finite-dimensional <span class="math inline">V</span> and let <span class="math inline">Q</span> be a quadratic form on <span class="math inline">V</span>. Then, using the fact that <span class="math inline">Q(v)=B(v,v)</span>, we can compute that <span class="math display">\begin{aligned}
 Q(\sum_{i=1}^{n} x_{i}e_{i}) &amp;= \sum_{i=1}^{n} Q(x_{i}e_{i}) + \sum_{i\not=j} B(x_{i}e_{i},x_{j}e_{j}) \\
 &amp;= \sum_{i=1}^{n} x_{i}^2Q(e_{i}) + 2\sum_{i&lt;j} x_{i}x_{j}B(e_{i},e_{j})
 \end{aligned}
-</span> where <span class="math inline">B</span> is the bilinear form associated to <span class="math inline">Q</span>. If we let <span class="math inline">a_{i}=Q(e_{i})</span> and <span class="math inline">a_{ij}=B(e_{i},e_{j})</span> then we see that <span class="math display">
+</span> where <span class="math inline">B</span> is the bilinear form associated to <span class="math inline">Q</span>. If we let <span class="math inline">a_{i}=Q(e_{i})</span> and <span class="math inline">a_{ij}=B(e_{i},e_{j})</span>, then we see that <span class="math display">
 Q(\sum x_{i}e_{i})=\sum_{i=1}^{n} a_{i}x_{i}^2 + 2\sum_{i&lt;j} a_{ij}x_{i}x_{j}
 </span> is a homogeneous quadratic polynomial in the coordinates <span class="math inline">x_{i}</span>.</p>
-<p>Conversely, suppose that <span class="math inline">P(x_1,\ldots,x_n)</span> is a homogeneous quadratic polynomial. Then <span class="math inline">Q</span> is a quadratic function of the <span class="math inline">x_{i}</span> and we can define a quadratic form on <span class="math inline">F^{n}</span> by setting <span class="math display">
-Q(\sum a_{i}e_{i})=P(a_1,\ldots, a_n).
-</span> The associated bilinear form <span class="math inline">B</span> corresponds to the symmetric matrix whose diagonal entries <span class="math inline">b_{ii}</span> are the coefficients of <span class="math inline">x_{i}^2</span> and whose off diagonal entries <span class="math inline">b_{ij}</span>, with <span class="math inline">i\not=j</span>, satisfy <span class="math display">
-b_{ij}=b_{ji} = c_{ij}/2
+<p>Conversely, suppose that <span class="math inline">P(x_1,\ldots,x_n)</span> is a homogeneous quadratic polynomial. Then we can define a quadratic form on <span class="math inline">F^{n}</span> (with standard basis <span class="math inline">e_1, \ldots, e_n</span>) by setting <span class="math display">
+Q(\sum x_{i}e_{i})=P(x_1,\ldots, x_n).
+</span> The associated bilinear form <span class="math inline">B</span> corresponds to the symmetric matrix whose diagonal entries <span class="math inline">b_{ii}</span> are the coefficients of the <span class="math inline">x_{i}^2</span> and whose off-diagonal entries <span class="math inline">b_{ij}</span>, with <span class="math inline">i\not=j</span>, satisfy <span class="math display">
+b_{ij}=b_{ji} = c_{ij}/2,
 </span> where <span class="math inline">c_{ij}</span> is the coefficient of the monomial <span class="math inline">x_{i}x_{j}</span> in <span class="math inline">P</span>.</p>
 <p>For example, if <span class="math display">
-P(x_1,x_2)=Rx_1^2+Sx_1x_2+Tx_2^2
+P(x_1,x_2)=Rx_1^2+Sx_1x_2+Tx_2^2,
 </span> then the corresponding matrix is <span class="math display">
 \begin{pmatrix} R &amp; S/2 \\ S/2 &amp; T \end{pmatrix}.
 </span></p>
-<p>In general, we can go “back and forth” between quadratic forms and bilinear forms – given <span class="math inline">Q</span>, we have <span class="math display">
+<p>In general, we can go “back and forth” between quadratic forms and bilinear forms — given <span class="math inline">Q</span>, we have <span class="math display">
 B(x,y) = \frac{1}{2}(Q(x+y)-Q(x)-Q(y))
 </span> and given <span class="math inline">B</span> we have <span class="math display">
 Q(v) = B(v,v).
 </span></p>
-<p>In particular, <span class="math inline">Q</span> and <span class="math inline">Q'</span> are equivalent if and only if there associated bilinear forms are equivalent. To see this notice that if there is a linear map so that <span class="math inline">Q(Av)=Q'(v)</span> for all <span class="math inline">v</span>, then B(Av,Av)=B’(v,v)$ for all <span class="math inline">v</span>. Since a bilinear form is determined by its diagonal values, this implies <span class="math inline">B</span> and <span class="math inline">B'</span> are equivalent.</p>
-<p>Now, given a quadratic form, we can take any matrix <span class="math inline">M</span> representing its associated bilinear form and consider its determinant. The matrix <span class="math inline">M</span> depends on the choice of basis, and a change of basis replaces <span class="math inline">M</span> by <span class="math inline">C^{\top}MC</span> for some invertible matrix <span class="math inline">C</span>. The collection of all determinants of such matrices is therefore well defined up to multiplication by a square in the field <span class="math inline">F</span>.</p>
-<p>We call this determinant the discriminant of the form <span class="math inline">Q</span>; technically it is only defined up to multiplication by a square in <span class="math inline">F</span>.</p>
-<p>For example, if <span class="math inline">Q</span> is the binary quadratic form <span class="math inline">Rx^2+Sxy+Ty^2</span>, the discriminant of this form is <span class="math inline">RT-S^2/4</span>.</p>
-<p>Two forms with distinct discriminants are not equivalent; but as we will see, the converse is false – the discriminant is not a sufficient invariant for distinguishing quadratic forms.</p>
-<p><strong>Proposition:</strong> Given a quadratic form on an <span class="math inline">n</span>-dimensional vector space over <span class="math inline">\R</span> or <span class="math inline">\C</span> (or, indeed, any field of characteristic other than two), there is a basis such that <span class="math display">
+</section>
+<section id="equivalence" class="level3">
+<h3 class="anchored" data-anchor-id="equivalence">Equivalence</h3>
+<p>Given vector spaces <span class="math inline">V</span> and <span class="math inline">W</span>, a quadratic form <span class="math inline">Q</span> on <span class="math inline">W</span>, and a linear map <span class="math inline">L:V\to W</span>, the “pullback” <span class="math inline">Q'=Q\circ L</span> on <span class="math inline">V</span> defined by <span class="math display">
+Q'(v)=Q(Lv)
+</span></p>
+<p>is again a quadratic form. Two forms <span class="math inline">Q</span> and <span class="math inline">Q'</span> on <span class="math inline">W</span> and <span class="math inline">V</span> respectively are <em>equivalent</em> if there is a linear isomorphism <span class="math inline">L:V\to W</span> such that <span class="math inline">Q\circ L=Q'</span>.</p>
+<p><strong>Proposition:</strong> Two quadratic forms <span class="math inline">Q</span> and <span class="math inline">Q'</span> are equivalent if and only if their associated bilinear forms <span class="math inline">B</span> and <span class="math inline">B'</span> are equivalent.</p>
+<p><strong>Proof:</strong> If there is a linear isomorphism <span class="math inline">L</span> so that <span class="math inline">Q(Lv)=Q'(v)</span> for all <span class="math inline">v</span>, then <span class="math inline">B(Lv,Lv)=B'(v,v)</span> for all <span class="math inline">v</span>. Since a symmetric bilinear form is determined by its diagonal values, this implies <span class="math inline">B</span> and <span class="math inline">B'</span> are equivalent. Conversely, if <span class="math inline">B</span> and <span class="math inline">B'</span> are equivalent, then there is a linear isomorphism <span class="math inline">L</span> so that <span class="math inline">B(Lv,Lw)=B'(v,w)</span> for all <span class="math inline">v,w</span>. In particular, <span class="math inline">B'(v,v)=B(Lv,Lv)</span>, so <span class="math inline">Q'(v)=Q(Lv)</span> and <span class="math inline">Q</span> and <span class="math inline">Q'</span> are equivalent.</p>
+<p>Now, given a nondegenerate quadratic form <span class="math inline">Q</span> on <span class="math inline">V</span>, we can take any basis for <span class="math inline">V</span> and construct the matrix <span class="math inline">M</span> representing its associated bilinear form. The matrix <span class="math inline">M</span> depends on the choice of basis, and a change of basis replaces <span class="math inline">M</span> by <span class="math inline">C^{\top}MC</span> for some invertible matrix <span class="math inline">C</span>. Since <span class="math inline">Q</span> is nondegenerate, the determinant <span class="math inline">\det{M}</span> can be viewed as a class in <span class="math inline">F^{*}/(F^{*})^2</span>, where it is an invariant of <span class="math inline">Q</span> independent of the choice of basis.</p>
+<p>We call the class of this determinant the discriminant of the form <span class="math inline">Q</span>; informally, we often refer to <span class="math inline">\det{M}</span> as the discriminant even though technically we should refer to it only up to multiplication by a square in <span class="math inline">F</span>.</p>
+<p>Note that <span class="math inline">Q</span> is degenerate if and only if its determinant is zero.</p>
+<p>For example, if <span class="math inline">Q</span> is the binary quadratic form <span class="math inline">Rx^2+Sxy+Ty^2</span>, the discriminant of this form is the determinant of <span class="math display">
+\begin{pmatrix} R &amp; S/2 \\ S/2 &amp; T \end{pmatrix}
+</span> or <span class="math inline">RT-S^2/4</span>.</p>
+<p>Two forms with distinct discriminants (mod squares) are not equivalent; but as we will see, the converse is false — the discriminant is not, in general, a sufficient invariant for distinguishing quadratic forms.</p>
+<p><strong>Proposition:</strong> Given a quadratic form <span class="math inline">Q</span> on an <span class="math inline">n</span>-dimensional vector space over <span class="math inline">\mathbf{R}</span> or <span class="math inline">\mathbf{C}</span> (or, indeed, any field of characteristic other than two), there is a basis such that <span class="math display">
 Q(\sum x_{i}e_{i}) = \sum a_{i}x_{i}^2
 </span> so that <span class="math inline">Q</span> is diagonal.</p>
 <p><strong>Proof:</strong> This follows since the same is true for the associated bilinear form.</p>
-<p>Notice that if <span class="math inline">Q</span> is diagonal like this then its discriminant is <span class="math inline">a_{1}a_{2}\cdots a_{n}</span>.</p>
-<p>If <span class="math inline">U</span> and <span class="math inline">W</span> are orthogonal subspaces with <span class="math inline">V=U\perp W</span>, and <span class="math inline">Q</span> is a quadratic form on <span class="math inline">V</span>, then we can find orthogonal bases for <span class="math inline">U</span> and <span class="math inline">W</span> and combine them to form an orthogonal basis for <span class="math inline">V</span>, relative to the bilinear form associated to <span class="math inline">Q</span>. In this combined basis <span class="math inline">Q</span> is diagonal, and <span class="math inline">Q=Q_{U}+Q_{W}</span> is the sum of diagonal forms. From this we see that the discriminant of <span class="math inline">Q</span> is the product of the distcriminants of <span class="math inline">Q_{U}</span> and <span class="math inline">Q_{W}</span>.</p>
+<p>Notice that if <span class="math inline">Q</span> has this form, then its discriminant is <span class="math inline">a_{1}a_{2}\cdots a_{n}</span>.</p>
+<p><strong>Proposition:</strong> If <span class="math inline">V=U\oplus W</span> is an orthogonal direct sum, and <span class="math inline">Q=Q_{U}+Q_{W}</span> is the sum of quadratic forms on <span class="math inline">U</span> and <span class="math inline">W</span>, then the discriminant of <span class="math inline">Q</span> is the product of <span class="math inline">\mathrm{disc}{Q_{U}}</span> and <span class="math inline">\mathrm{disc}{Q_{W}}</span>.</p>
+<p><strong>Proof:</strong> We combine orthogonal bases for <span class="math inline">U</span> and <span class="math inline">W</span> to form an orthogonal basis for <span class="math inline">V</span>, relative to the bilinear form associated to <span class="math inline">Q_{U}+Q_{W}</span>. In this combined basis <span class="math inline">Q</span> is diagonal, so <span class="math inline">Q=Q_{U}+Q_{W}</span> is the sum of diagonal forms. From this we see that the discriminant of <span class="math inline">Q</span> is the product of the discriminants of <span class="math inline">Q_{U}</span> and <span class="math inline">Q_{W}</span>.</p>
 <p><strong>Proposition:</strong> A nonzero element <span class="math inline">a\in F</span> can occur as a coefficient of a diagonal representation of <span class="math inline">Q</span> if and only if there is a vector <span class="math inline">v</span> with <span class="math inline">Q(v)=a</span>.</p>
-<p><strong>Proof:</strong> One way is clear: if <span class="math inline">a</span> occurs as a coefficient, then it is a value of the form. Conversely, if <span class="math inline">Q(v)</span> is not zero, we can build an orthogonal basis for <span class="math inline">V</span> starting with <span class="math inline">v</span>, and the first coefficient of the diagonal representation of <span class="math inline">V</span> in this basis will be <span class="math inline">Q(v,v)</span>.</p>
-<p>Consider for the moment the quadratic forms <span class="math inline">x^2+5y^2</span> and <span class="math inline">2x^2+10y^2</span> over the rational numbers. They have discriminants <span class="math inline">-20</span> and <span class="math inline">-80</span> which are equivalent mod squares. However, <span class="math inline">1</span> is a value of the first form. Finding a rational solution to <span class="math display">
+<p><strong>Proof:</strong> One way is clear: if <span class="math inline">a</span> occurs as a coefficient, then it is a value of the form. Conversely, if <span class="math inline">Q(v)</span> is not zero, we can build an orthogonal basis for <span class="math inline">V</span> starting with <span class="math inline">v</span>, and the first coefficient of the diagonal representation of <span class="math inline">Q</span> in this basis will be <span class="math inline">Q(v)</span>.</p>
+<p>Consider for the moment the quadratic forms <span class="math inline">x^2+5y^2</span> and <span class="math inline">2x^2+10y^2</span> over the rational numbers. They have discriminants <span class="math inline">5</span> and <span class="math inline">20</span>, which are equivalent mod squares. (Recall from our calculation above that the discriminant as we’ve defined it is the negative of the usual “<span class="math inline">b^2-4ac</span>” formula.) However, <span class="math inline">1</span> is a value of the first form. Finding a rational solution to <span class="math display">
 2x^2+10y^2=1
 </span> is the same as finding an integer solution to <span class="math display">
 2x^2+10y^2=z^2.
-</span> However, mod <span class="math inline">5</span> this would mean that <span class="math display">
-2\equiv z^2/x^2\pmod{5}
-</span> which is not possible. Hence these two quadratic forms over the rationals are inequivalent despite having the same discriminant.</p>
-<p>Work of Hasse shows that the classification of quadratic forms over <span class="math inline">\Q</span> is (more or less) equivalent to the law of quadratic reciprocity.</p>
-<p>The situation over <span class="math inline">\R</span> and <span class="math inline">\C</span> is simpler.</p>
-<p><strong>Proposition:</strong> Every nondegenerate quadratic form <span class="math inline">Q</span> on <span class="math inline">\C^{n}</span> is equivalent to <span class="math display">
+</span> with <span class="math inline">z\not=0</span>. We can assume that <span class="math inline">x</span>, <span class="math inline">y</span>, and <span class="math inline">z</span> have no common factor. Then mod <span class="math inline">5</span> this would mean that <span class="math display">
+2x^2\equiv z^2\pmod{5}.
+</span> If <span class="math inline">x\equiv 0\pmod{5}</span>, then <span class="math inline">x,y,z</span> have a factor of <span class="math inline">5</span> in common, but we’ve assumed they are relatively prime. Thus <span class="math inline">x</span> is nonzero mod <span class="math inline">5</span> and our equation implies <span class="math inline">2</span> is a square mod <span class="math inline">5</span>. That’s not true, and therefore these two quadratic forms over the rationals are inequivalent despite having the same discriminant.</p>
+<p>Work of Hasse and Witt shows that the classification of quadratic forms over <span class="math inline">\mathbf{Q}</span> is (in some sense) a fancy form of the law of quadratic reciprocity. See <a href="https://plclark.github.io/PeteLClark/Expositions/qforms-global.pdf">these notes by Pete Clark</a> for the whole story.</p>
+<p>The situation over <span class="math inline">\mathbf{R}</span> and <span class="math inline">\mathbf{C}</span> is simpler.</p>
+<p><strong>Proposition:</strong> Every nondegenerate quadratic form <span class="math inline">Q</span> on <span class="math inline">\mathbf{C}^{n}</span> is equivalent to <span class="math display">
 x_1^2+\cdots+x_n^2.
 </span></p>
-<p><strong>Proof:</strong> Diagonalize <span class="math inline">Q</span> and use the fact that every coefficient is a square in <span class="math inline">\C</span>.</p>
-<p><strong>Proposition:</strong> Every nondegenerate quadratic form <span class="math inline">Q</span> over <span class="math inline">\R</span> is of the form <span class="math display">
-x_1^2+\cdots x_p^2-x_{p+1}^2-\cdots-x_{n}^2
+<p><strong>Proof:</strong> Diagonalize <span class="math inline">Q</span> and use the fact that every coefficient is a square in <span class="math inline">\mathbf{C}</span>.</p>
+<p><strong>Proposition:</strong> Every nondegenerate quadratic form <span class="math inline">Q</span> on <span class="math inline">\mathbf{R}^{n}</span> is equivalent to <span class="math display">
+x_1^2+\cdots + x_p^2-x_{p+1}^2-\cdots-x_{n}^2.
 </span> This form is said to have signature <span class="math inline">p,q</span> (where <span class="math inline">q=n-p</span> is the number of negative terms). The numbers <span class="math inline">p</span> and <span class="math inline">q</span> are unique.</p>
-<p><strong>Proof:</strong> Suppose we had two such representations with signatures <span class="math inline">p,q</span> and <span class="math inline">p',q'</span>. This means we have bases <span class="math inline">e_{1},\ldots, e_{n}</span> so that <span class="math inline">Q</span> has signature <span class="math inline">p,q</span>, and <span class="math inline">f_1,\ldots, f_n</span> so that <span class="math inline">Q</span> has signature <span class="math inline">p',q'</span>. Consider the span <span class="math inline">U</span> of <span class="math inline">e_1,\ldots, e_{p}</span> and <span class="math inline">W</span> of <span class="math inline">f_{p'+1},\ldots, f_{n}</span>. If <span class="math inline">v\in U\cap W</span>, then <span class="math inline">Q(v)\ge 0</span> and <span class="math inline">Q(v)\le 0</span> so <span class="math inline">Q(v)=0</span>. This means <span class="math inline">v=0</span> so <span class="math inline">\dim{U}+\dim{W}\le n</span>. This means <span class="math inline">p+q'\le n</span> so <span class="math inline">p\le p'</span>. Running the argument the other way round shows <span class="math inline">p'\le p</span>, so <span class="math inline">p=p'</span>.</p>
+<p><strong>Proof:</strong> Suppose we had two such representations with signatures <span class="math inline">p,q</span> and <span class="math inline">p',q'</span>. This means we have bases <span class="math inline">e_{1},\ldots, e_{n}</span> so that <span class="math inline">Q</span> has signature <span class="math inline">p,q</span>, and <span class="math inline">f_1,\ldots, f_n</span> so that <span class="math inline">Q</span> has signature <span class="math inline">p',q'</span>. Consider the span <span class="math inline">U</span> of <span class="math inline">e_1,\ldots, e_{p}</span> and <span class="math inline">W</span> of <span class="math inline">f_{p'+1},\ldots, f_{n}</span>. If <span class="math inline">v\in U\cap W</span>, then <span class="math inline">Q(v)\ge 0</span> (since <span class="math inline">Q</span> is positive definite on <span class="math inline">U</span>) and <span class="math inline">Q(v)\le 0</span> (since <span class="math inline">Q</span> is negative definite on <span class="math inline">W</span>), so <span class="math inline">Q(v)=0</span>. This means <span class="math inline">v=0</span> so <span class="math inline">\dim{U}+\dim{W}\le n</span>. This means <span class="math inline">p+q'\le n</span> so <span class="math inline">p\le p'</span>. Running the argument the other way round shows <span class="math inline">p'\le p</span>, so <span class="math inline">p=p'</span>.</p>
 
 
+</section>
 
 </main> <!-- /main -->
 <script id="quarto-html-after-body" type="application/javascript">
