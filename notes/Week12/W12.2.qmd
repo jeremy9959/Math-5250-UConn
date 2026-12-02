@@ -2,6 +2,10 @@
 title: "Quadratic Forms"
 ---
 
+The language of quadratic forms gives an alternative perspective on bilinear forms, at least over fields with characteristic not $2$.
+
+### Definitions
+
 A quadratic form on a vector space $V$ over a field $F$ (of characteristic different from $2$) is a function 
 $Q:V\to F$ satisfying the following conditions:
 
@@ -37,6 +41,8 @@ $$
 The definition of a quadratic form makes sense in any characteristic, and for vector spaces of any dimension.
 But we will restrict ourselves, as usual, to finite dimensional vector spaces over $\R$ or $\C$. 
 
+### Quadratic Forms and Polynomials
+
 Now suppose that we choose a basis $\{e_1,\ldots, e_{n}\}$ for a finite-dimensional $V$ and let $Q$ be a quadratic form on $V$.  Then, using the properties of quadratic forms and induction, we can compute that
 $$\begin{aligned}
 Q(\sum_{i=1}^{n} x_{i}e_{i}) &= \sum_{i=1}^{n} Q(x_{i}e_{i}) + \sum_{i\not=j} B(x_{i}e_{i},x_{j}e_{j}) \\
@@ -51,12 +57,12 @@ $$
 is a homogeneous quadratic polynomial in the coordinates $x_{i}$. 
 
 Conversely, suppose that 
-$P(x_1,\ldots,x_n)$ is a homogeneous quadratic polynomial.  Then $Q$ is a quadratic function of the $x_{i}$ and we can define a quadratic form on $F^{n}$ by setting
+$P(x_1,\ldots,x_n)$ is a homogeneous quadratic polynomial.  Then we can define a quadratic form on $F^{n}$ by setting
 $$
 Q(\sum a_{i}e_{i})=P(a_1,\ldots, a_n).
 $$
 The associated bilinear form $B$ corresponds to the symmetric matrix whose diagonal entries $b_{ii}$ are the 
-coefficients of $x_{i}^2$ and whose off diagonal entries $b_{ij}$, with $i\not=j$, satisfy 
+coefficients of the $x_{i}^2$ and whose off diagonal entries $b_{ij}$, with $i\not=j$, satisfy 
 $$
 b_{ij}=b_{ji} = c_{ij}/2
 $$
@@ -81,18 +87,36 @@ $$
 Q(v) = B(v,v).
 $$
 
-In particular, $Q$ and $Q'$ are equivalent if and only if there associated bilinear forms are equivalent.  To see this notice that if there is a linear map so that $Q(Av)=Q'(v)$ for all $v$, then B(Av,Av)=B'(v,v)$
-for all $v$. Since a bilinear form is determined by its diagonal values, this implies $B$ and $B'$ are equivalent. 
+### Equivalence
 
-Now, given a quadratic form, we can take any matrix $M$ representing its associated bilinear form  and consider
-its determinant.  The matrix $M$ depends on the choice of basis, and a change of basis replaces $M$ by $C^{\top}MC$ for some invertible matrix $C$.  The collection of all determinants of such matrices is therefore well defined up to multiplication by a square in the field $F$. 
+Given vector spaces $V$ and $W$,  a quadratic form $Q$ on $W$,
+and a linear map $L:V\to W$, the "pullback" $Q'=Q\circ L$ on $V$ defined
+by 
+$$
+Q'(v)=Q(Lv)
+$$
 
-We call this determinant the discriminant of the form $Q$; technically it is only defined up to multiplication by a square in $F$. 
+is again a quadratic form.  Two forms $Q$ and $Q'$ on $W$ and $V$ respectively are *equivalent* if there is a linear  isomorphism $L:V\to W$ such that $Q\circ L=Q'$.
 
-For example, if $Q$ is the binary quadratic form $Rx^2+Sxy+Ty^2$, the
-discriminant of this form is $RT-S^2/4$.
+**Proposition:** Two quadratic forms $Q$ and $Q'$ are equivalent if and only if their associated bilinear forms $B$ and $B'$ are equivalent. 
 
-Two forms with distinct discriminants are not equivalent; but as we will see, the converse is false -- the discriminant is not a sufficient invariant for distinguishing quadratic forms. 
+**Proof:** If there is a linear map $L$ so that $Q(Lv)=Q'(v)$ for all $v$, then B(Lv,Lv)=B'(v,v)$
+for all $v$. Since a bilinear form is determined by its diagonal values, this implies $B$ and $B'$ are equivalent. Conversely,
+if $B$ and $B'$ are equivalent, then there is a linear isomorphism so that $B(Lv,Lw)=B'(v,w)$ for all $v,w$.  In particular,
+$B'(v,v)=B(Lv,Lv)$ so $Q'(v)=Q(Lv)$ and $Q$ and $Q'$ are equivalent.
+
+Now, given a quadratic form $Q$ on $V$, we can take any basis for $V$ and construct the  matrix $M$ representing its associated bilinear form.  The matrix $M$ depends on the choice of basis, and a change of basis replaces $M$ by $C^{\top}MC$ for some invertible matrix $C$.  As a result, the determinant $\det{M}$, viewed as a class in $F^{*}/(F^{*})^2$, is an invariant of $Q$ independent of the choice of basis.  
+
+We call the class of this determinant the discriminant of the form $Q$; informally, we often refer to $\det{M}$ as the discriminant even though technically we should refer to it only up to multiplication by a square in $F$. 
+
+For example, if $Q$ is the binary quadratic form $Rx^2+Sxy+Ty^2$, the discriminant of this form is the determinant of 
+$$
+\begin{pmatrix} R & S/2 \\ S/2 & T \end{pmatrix}
+$$
+or 
+$RT-S^2/4$.
+
+Two forms with distinct discriminants are not equivalent; but as we will see, the converse is false -- the discriminant is not, in general, a sufficient invariant for distinguishing quadratic forms. 
 
 **Proposition:** Given a quadratic form on an $n$-dimensional vector space over $\R$ or $\C$ (or, indeed, any field of characteristic other than two), there is a basis such that
 $$
@@ -105,9 +129,12 @@ so that $Q$ is diagonal.
 Notice that if $Q$ is diagonal like this then
 its discriminant is $a_{1}a_{2}\cdots a_{n}$. 
 
-If $U$ and $W$ are orthogonal subspaces with $V=U\perp W$, and $Q$ is a quadratic form on $V$, then we can find
-orthogonal bases for $U$ and $W$ and combine them to form an orthogonal basis for $V$, relative to the bilinear form associated to $Q$. In this combined basis $Q$ is diagonal,
-and $Q=Q_{U}+Q_{W}$ is the sum of diagonal forms.  From this we see that the discriminant of $Q$ is the product of the distcriminants of $Q_{U}$ and $Q_{W}$. 
+**Proposition:**  If $V=U\perp W$ and $Q=Q_{V}+Q_{W}$ is the
+sum of quadratic forms on $U$ and $W$, then the discrimsinant of $Q$ is the product of $\disc{Q_{V}}$ and $\disc{Q_{W}}$.
+
+**Proof:** 
+We combine orthogonal bases for $U$ and $W$ and to form an orthogonal basis for $V$, relative to the bilinear form associated to $Q_{U}+Q_{W}$. In this combined basis $Q$ is diagonal, so
+ $Q=Q_{U}+Q_{W}$ is the sum of diagonal forms.  From this we see that the discriminant of $Q$ is the product of the distcriminants of $Q_{U}$ and $Q_{W}$. 
 
 **Proposition:** A nonzero element $a\in F$ can occur as a coefficient of a diagonal representation of $Q$ if and only if there is a vector $v$ with $Q(v)=a$. 
 
@@ -128,7 +155,7 @@ $$
 $$
 which is not possible.  Hence these two quadratic forms over the rationals are inequivalent despite having the same discriminant.
 
-Work of Hasse shows that the classification of quadratic forms over $\Q$ is (more or less) equivalent to the law of quadratic reciprocity.
+Work of Hasse and Witt shows that the classification of quadratic forms over $\Q$ is (in some sense) a fancy form of the law of quadratic reciprocity.  See [these notes by Pete Clark](https://plclark.github.io/PeteLClark/Expositions/qforms-global.pdf) for the whole story.
 
 The situation over $\R$ and $\C$ is simpler.
 
