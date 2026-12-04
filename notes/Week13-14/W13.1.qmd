@@ -5,3 +5,19 @@ title: "Weeks 13–14 — Tensor Products of Vector Spaces"
 ## Placeholder
 
 Notes on tensor products of vector spaces and linear maps, both in basis-free and matrix form.
+
+Things to cover:
+
+Definition
+dimension of tensor product
+bilinear maps and tensor product
+commutativity, associativity of tensor product;
+multilinear maps
+
+Tensor product of linear maps
+\hat{V}\otimes W = \Hom(V,W)
+rank in this sense
+simple and non simple tensors
+Hom(V\otimes W,U)=Hom(V,Hom(W,U))
+base change to C 
+change of coordinates for tensors
